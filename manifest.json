@@ -1,0 +1,28 @@
+{
+  "name": "ShopMateUG",
+  "short_name": "ShopMateUG",
+  "description": "UGX-first shopping list with Uganda's 5 regional language clusters, Kiswahili, Drinks, Scholastics, barcode scan, receipts, and family sharing.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7ff",
+  "theme_color": "#7c3aed",
+  "lang": "en-UG",
+  "dir": "ltr",
+  "categories": ["shopping", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
