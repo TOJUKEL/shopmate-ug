@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-UG" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -16,6 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ShopMateUG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-512.png">
 
@@ -23,21 +24,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  *{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+  *{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
   html,body{overflow-x:hidden}
   input,select{font-size:16px!important}
+  .hairline{border:1px solid rgba(15,23,42,0.09)}
+  .hairline-b{border-bottom:1px solid rgba(15,23,42,0.08)}
+  .hairline-t{border-top:1px solid rgba(15,23,42,0.08)}
+  .hairline-white{border:1px solid rgba(255,255,255,0.25)}
 </style>
 </head>
-<body class="bg-[#f8f7ff] min-h-screen">
+<body class="bg-[#f8f7ff] min-h-screen text-slate-900">
 
-<div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white p-5 rounded-b-[2rem]" style="padding-top:calc(1.25rem + env(safe-area-inset-top,0px));padding-left:calc(1.25rem + env(safe-area-inset-left,0px));padding-right:calc(1.25rem + env(safe-area-inset-right,0px))">
+<div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white p-5 rounded-b-[2rem] shadow-lg" style="padding-top:calc(1.25rem + env(safe-area-inset-top,0px));padding-left:calc(1.25rem + env(safe-area-inset-left,0px));padding-right:calc(1.25rem + env(safe-area-inset-right,0px))">
   <div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h1 class="text-2xl font-extrabold flex items-center gap-2 break-words">
-        ShopMateUG <span class="text-xs bg-white/20 px-2 py-1 rounded-full whitespace-nowrap">5-REGION + SWAHILI</span>
+        ShopMateUG <span class="text-[11px] bg-white/20 hairline-white px-2.5 py-0.5 rounded-full whitespace-nowrap">5-REGION + SWAHILI</span>
       </h1>
       <div class="flex flex-wrap gap-2">
-        <select id="regionSelect" aria-label="Region" class="bg-white/20 text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer">
+        <select id="regionSelect" aria-label="Region" class="bg-white/20 hairline-white text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer">
           <option value="all" class="text-black">All Regions</option>
           <option value="central" class="text-black">Central</option>
           <option value="east" class="text-black">East</option>
@@ -45,8 +50,8 @@
           <option value="west" class="text-black">West</option>
           <option value="southwest" class="text-black">South West</option>
         </select>
-        <select id="langSelect" aria-label="Language" class="bg-white/20 text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer"></select>
-        <select id="currSelect" aria-label="Currency" class="bg-white/20 text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer">
+        <select id="langSelect" aria-label="Language" class="bg-white/20 hairline-white text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer"></select>
+        <select id="currSelect" aria-label="Currency" class="bg-white/20 hairline-white text-white text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer">
           <option value="UGX" class="text-black">UGX</option>
           <option value="KES" class="text-black">KES</option>
           <option value="TZS" class="text-black">TZS</option>
@@ -57,45 +62,47 @@
         </select>
       </div>
     </div>
-    <p id="dialectNote" class="text-[11px] text-white/80 mt-1.5"></p>
+    <p id="dialectNote" class="text-[11px] text-white/85 mt-1.5"></p>
 
-    <div class="mt-3 bg-white/15 rounded-2xl p-3 flex justify-between gap-3">
+    <div class="mt-3 bg-white/15 hairline-white rounded-2xl p-3 flex justify-between items-center gap-3">
       <div>
-        <p id="lblTotal" class="text-xs opacity-60">TOTAL</p>
-        <p id="total" class="text-xl font-bold">UGX 0</p>
+        <p id="lblTotal" class="text-[11px] opacity-75 tracking-wide">TOTAL</p>
+        <p id="total" class="text-xl font-extrabold">UGX 0</p>
       </div>
-      <div>
-        <p id="lblBudget" class="text-xs opacity-60">BUDGET</p>
-        <input id="budget" type="number" min="0" step="any" class="bg-white/20 rounded-lg px-2 py-1 w-28 text-white outline-none">
+      <div class="text-right">
+        <p id="lblBudget" class="text-[11px] opacity-75 tracking-wide">BUDGET</p>
+        <input id="budget" type="number" min="0" step="any" class="bg-white/20 hairline-white rounded-lg px-2 py-1 w-32 text-white text-right font-bold outline-none">
       </div>
     </div>
-    <div class="w-full bg-white/20 h-1.5 rounded-full mt-2">
+    <div class="w-full bg-white/20 h-1.5 rounded-full mt-2 overflow-hidden">
       <div id="bar" class="bg-white h-1.5 rounded-full transition-all" style="width:0%"></div>
     </div>
-    <p id="budgetNote" class="text-xs mt-1 h-4"></p>
+    <p id="budgetNote" class="text-xs mt-1 h-4 font-semibold"></p>
   </div>
 </div>
 
 <div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto p-4 space-y-3 md:space-y-0 md:grid md:grid-cols-5 md:gap-4 md:items-start">
   <div class="space-y-3 md:col-span-2 md:sticky md:top-4">
-    <div class="bg-white rounded-2xl shadow-xl p-2.5 grid grid-cols-4 gap-2">
-      <button id="voiceBtn" class="bg-black text-white py-2.5 rounded-xl text-[11px] font-bold">🎤<br><span data-i18n="voice">Voice</span></button>
-      <button id="scanBtn" class="bg-violet-600 text-white py-2.5 rounded-xl text-[11px] font-bold">📦<br><span data-i18n="scan">Scan</span></button>
-      <button id="receiptBtn" class="bg-amber-500 text-white py-2.5 rounded-xl text-[11px] font-bold">🧾<br><span data-i18n="receipt">Receipt</span></button>
-      <button id="familyBtn" class="bg-[#25D366] text-white py-2.5 rounded-xl text-[11px] font-bold">👨‍👩‍👧<br><span data-i18n="family">Family</span></button>
+    <div class="bg-white hairline rounded-2xl shadow-sm p-2.5 grid grid-cols-5 gap-1.5">
+      <button id="voiceBtn" class="bg-slate-900 text-white py-2.5 rounded-xl text-[10px] font-bold active:scale-95 transition">🎤<br><span data-i18n="voice">Voice</span></button>
+      <button id="scanBtn" class="bg-violet-600 text-white py-2.5 rounded-xl text-[10px] font-bold active:scale-95 transition">📦<br><span data-i18n="scan">Scan</span></button>
+      <button id="receiptBtn" class="bg-amber-500 text-white py-2.5 rounded-xl text-[10px] font-bold active:scale-95 transition">🧾<br><span data-i18n="receipt">Receipt</span></button>
+      <button id="familyBtn" class="bg-[#25D366] text-white py-2.5 rounded-xl text-[10px] font-bold active:scale-95 transition">👨‍👩‍👧<br><span data-i18n="family">Family</span></button>
+      <button id="exportBtn" class="bg-slate-100 hairline text-slate-800 py-2.5 rounded-xl text-[10px] font-bold active:scale-95 transition">💾<br><span data-i18n="backup">Backup</span></button>
     </div>
 
     <div id="reader" class="hidden rounded-2xl overflow-hidden border-4 border-violet-500"></div>
-    <p id="voiceStatus" class="text-xs text-center text-violet-600 font-bold min-h-[1rem]"></p>
+    <p id="voiceStatus" class="text-xs text-center text-violet-700 font-bold min-h-[1rem]"></p>
 
-    <div class="bg-white rounded-2xl shadow p-3">
+    <div class="bg-white hairline rounded-2xl shadow-sm p-3 space-y-2">
       <div class="flex gap-2">
-        <input id="name" placeholder="Item" class="flex-1 min-w-0 bg-gray-100 rounded-xl px-3 py-3 text-sm outline-none">
-        <input id="qty" placeholder="Qty" class="w-16 bg-gray-100 rounded-xl px-2 py-3 text-sm outline-none">
-        <input id="price" type="number" min="0" step="any" placeholder="UGX" class="w-24 bg-gray-100 rounded-xl px-2 py-3 text-sm outline-none">
+        <input id="name" placeholder="Item" class="flex-1 min-w-0 bg-slate-50 hairline rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-500">
+        <input id="qty" placeholder="Qty (e.g. 2kg)" class="w-24 bg-slate-50 hairline rounded-xl px-2.5 py-2.5 text-sm outline-none focus:border-violet-500">
       </div>
-      <div class="flex gap-2 mt-2">
-        <select id="cat" class="flex-1 bg-gray-100 rounded-xl px-2 py-2 text-sm outline-none">
+      <div class="flex gap-2">
+        <input id="qtyCount" type="number" min="1" step="1" value="1" placeholder="Count" aria-label="Quantity count" class="w-16 bg-slate-50 hairline rounded-xl px-2 py-2.5 text-sm text-center outline-none focus:border-violet-500">
+        <input id="price" type="number" min="0" step="any" placeholder="Unit Price" class="flex-1 min-w-0 bg-slate-50 hairline rounded-xl px-2.5 py-2.5 text-sm outline-none focus:border-violet-500">
+        <select id="cat" class="flex-1 min-w-0 bg-slate-50 hairline rounded-xl px-2 py-2.5 text-sm outline-none">
           <option value="Food" data-cat="food">🍚 Food</option>
           <option value="Drinks" data-cat="drinks">🥤 Drinks</option>
           <option value="Scholastics" data-cat="scholastics">📚 Scholastics</option>
@@ -105,8 +112,8 @@
           <option value="Clothing" data-cat="clothing">👕 Clothing</option>
           <option value="Other" data-cat="other">🛒 Other</option>
         </select>
-        <button id="add" class="flex-1 bg-black text-white rounded-xl py-3 font-bold">+ Add</button>
       </div>
+      <button id="add" class="w-full bg-slate-900 text-white rounded-xl py-3 font-bold active:scale-[0.99] transition">+ Add</button>
     </div>
 
     <div id="priceCompare" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 hidden">
@@ -116,27 +123,83 @@
   </div>
 
   <div class="space-y-3 md:col-span-3">
-    <div class="bg-white rounded-full shadow px-4 py-2.5 flex gap-2 items-center">
+    <div class="bg-white hairline rounded-full shadow-sm px-4 py-2 flex gap-2 items-center">
       <span>🔍</span>
       <input id="search" placeholder="Search..." class="flex-1 min-w-0 bg-transparent outline-none text-sm">
-      <button id="marketBtn" class="text-xs bg-violet-100 text-violet-700 px-3 py-1 rounded-full font-bold whitespace-nowrap">🛒 Market</button>
+      <button id="marketBtn" class="text-xs bg-violet-100 hairline text-violet-700 px-3 py-1 rounded-full font-bold whitespace-nowrap">🛒 Market</button>
     </div>
     <div id="list" class="space-y-2 pb-28"></div>
   </div>
 
-  <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur border-t p-3 flex gap-2 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto" style="padding-bottom:calc(0.75rem + env(safe-area-inset-bottom,0px))">
-    <button id="whatsBtn" class="flex-1 bg-[#25D366] text-white py-3 rounded-xl font-bold">WhatsApp</button>
-    <button id="clearBtn" class="w-20 bg-black text-white py-3 rounded-xl font-bold">🗑️</button>
+  <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur hairline-t p-3 flex gap-2 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto z-30" style="padding-bottom:calc(0.75rem + env(safe-area-inset-bottom,0px))">
+    <button id="whatsBtn" class="flex-1 bg-[#25D366] text-white py-3 rounded-xl font-bold shadow-sm active:scale-[0.99] transition">WhatsApp</button>
+    <button id="clearBtn" class="w-20 bg-slate-900 text-white py-3 rounded-xl font-bold shadow-sm active:scale-[0.99] transition" title="Clear all">🗑️</button>
   </div>
   <canvas id="receiptCanvas" width="600" height="900" class="hidden"></canvas>
 </div>
 
+<!-- Undo Toast -->
+<div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl hairline-white flex items-center gap-3 text-xs font-semibold">
+  <span id="toastMsg"></span>
+  <button id="toastUndo" class="text-violet-300 font-extrabold uppercase tracking-wide hover:text-white">Undo</button>
+</div>
+
+<!-- Generic Dialog -->
 <div id="dlg" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6">
-  <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-2xl">
+  <div class="bg-white hairline rounded-2xl p-5 w-full max-w-sm shadow-2xl">
     <h3 id="dlgTitle" class="font-extrabold text-lg"></h3>
     <p id="dlgMsg" class="text-sm text-gray-600 mt-1"></p>
-    <input id="dlgInput" class="hidden w-full mt-3 bg-gray-100 rounded-xl px-3 py-3 text-sm outline-none">
+    <input id="dlgInput" class="hidden w-full mt-3 bg-slate-50 hairline rounded-xl px-3 py-3 text-sm outline-none">
     <div id="dlgBtns" class="flex gap-2 mt-4"></div>
+  </div>
+</div>
+
+<!-- Edit Item Modal -->
+<div id="editModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-5">
+  <div class="bg-white hairline rounded-2xl p-5 w-full max-w-sm shadow-2xl space-y-3">
+    <div class="flex items-center justify-between hairline-b pb-2">
+      <h3 class="font-extrabold text-base" data-i18n="editTitle">Edit Item</h3>
+      <button id="editClose" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">×</button>
+    </div>
+    <div class="space-y-2.5 text-sm">
+      <div>
+        <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="item">Item</label>
+        <input id="editName" class="w-full mt-1 bg-slate-50 hairline rounded-xl px-3 py-2 outline-none focus:border-violet-500">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="qty">Qty Label</label>
+          <input id="editQty" class="w-full mt-1 bg-slate-50 hairline rounded-xl px-3 py-2 outline-none focus:border-violet-500">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="count">Count</label>
+          <input id="editQtyCount" type="number" min="1" step="1" class="w-full mt-1 bg-slate-50 hairline rounded-xl px-3 py-2 outline-none focus:border-violet-500">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="unitPrice">Unit Price</label>
+          <input id="editUnitPrice" type="number" min="0" step="any" class="w-full mt-1 bg-slate-50 hairline rounded-xl px-3 py-2 outline-none focus:border-violet-500">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="category">Category</label>
+          <select id="editCat" class="w-full mt-1 bg-slate-50 hairline rounded-xl px-2 py-2 outline-none">
+            <option value="Food" data-cat="food">🍚 Food</option>
+            <option value="Drinks" data-cat="drinks">🥤 Drinks</option>
+            <option value="Scholastics" data-cat="scholastics">📚 Scholastics</option>
+            <option value="Household" data-cat="household">🧹 Household</option>
+            <option value="Health" data-cat="health">🧴 Health</option>
+            <option value="Electronics" data-cat="electronics">🔌 Electronics</option>
+            <option value="Clothing" data-cat="clothing">👕 Clothing</option>
+            <option value="Other" data-cat="other">🛒 Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2 pt-1">
+      <button id="editCancel" class="flex-1 py-2.5 rounded-xl bg-slate-100 hairline font-bold text-sm" data-i18n="cancel">Cancel</button>
+      <button id="editSave" class="flex-1 py-2.5 rounded-xl bg-violet-600 text-white font-bold text-sm" data-i18n="save">Save</button>
+    </div>
   </div>
 </div>
 
@@ -167,14 +230,14 @@ const UG_LANGS = [
 ];
 
 const UI_STRINGS = {
-  en:{total:'TOTAL',budget:'BUDGET',voice:'Voice',scan:'Scan',receipt:'Receipt',family:'Family',item:'Item',qty:'Qty',add:'+ Add',search:'Search...',market:'🛒 Market',exit:'Exit',empty:'🛒 Empty<br>Add items',saveToday:'💰 Est. Market Reference',overBudget:'Over budget by',setBudget:'Set a budget',clearTitle:'Clear all items?',clearMsg:'Removes every item from your list.',cancel:'Cancel',clearAll:'Clear all',listen:'🎤 Listening... Say "Rice 10kg 40000"',bestPrice:'Within est. range ✓',estLow:'Est. low',diff:'Est. diff',skip:'Skip',addItem:'Add item',merge:'Merge',replace:'Replace',loadTitle:'Load family list?',loadMsg:'items shared with you.',noVoice:'Voice needs Chrome/Safari on HTTPS.',camErr:'Camera unavailable (HTTPS required).',tagNote:'Dialect tag active — UI/voice use',cat_food:'🍚 Food',cat_drinks:'🥤 Drinks',cat_scholastics:'📚 Scholastics',cat_household:'🧹 Household',cat_health:'🧴 Health',cat_electronics:'🔌 Electronics',cat_clothing:'👕 Clothing',cat_other:'🛒 Other'},
-  sw:{total:'JUMLA',budget:'BAJETI',voice:'Sauti',scan:'Skana',receipt:'Risiti',family:'Familia',item:'Bidhaa',qty:'Idadi',add:'+ Ongeza',search:'Tafuta...',market:'🛒 Soko',exit:'Toka',empty:'🛒 Tupu<br>Ongeza bidhaa',saveToday:'💰 Makadirio ya Soko',overBudget:'Imezidi bajeti kwa',setBudget:'Weka bajeti',clearTitle:'Futa zote?',clearMsg:'Inaondoa bidhaa zote.',cancel:'Ghairi',clearAll:'Futa zote',listen:'🎤 Inasikiliza...',bestPrice:'Ndani ya makadirio ✓',estLow:'Chini kadri',diff:'Tofauti',skip:'Ruka',addItem:'Ongeza',merge:'Unganisha',replace:'Badilisha',loadTitle:'Pakia orodha?',loadMsg:'bidhaa zimeshirikiwa.',noVoice:'Sauti inahitaji Chrome/Safari.',camErr:'Kamera haipatikani.',tagNote:'Lebo ya lahaja — UI/sauti hutumia',cat_food:'🍚 Chakula',cat_drinks:'🥤 Vinywaji',cat_scholastics:'📚 Vifaa vya Shule',cat_household:'🧹 Nyumbani',cat_health:'🧴 Afya',cat_electronics:'🔌 Elektroniki',cat_clothing:'👕 Mavazi',cat_other:'🛒 Zingine'},
-  lg:{total:'OMUGATTE',budget:'EMPEREKEZA',voice:'Eddoboozi',scan:'Sikaani',receipt:'Lisiiti',family:'Ab’amaka',item:'Ekintu',qty:'Omuwendo',add:'+ Gatta',search:'Noonya...',market:'🛒 Akatale',exit:'Fuluma',empty:'🛒 Teku<br>Gatta ebintu',saveToday:'💰 Okugerageranya Akatale',overBudget:'Osinz’e empeerekeza',setBudget:'Teeka empeerekeza',clearTitle:'Ggyako byonna?',clearMsg:'Kino kiggyawo ebintu byonna.',cancel:'Sazaamu',clearAll:'Ggyako byonna',listen:'🎤 Mpuliriza...',bestPrice:'Kiri mu kiwero ✓',estLow:'Wansi',diff:'Enjawulo',skip:'Buuka',addItem:'Gatta ekintu',merge:'Gatta wamu',replace:'Wanyisa',loadTitle:'Teeka olukalala?',loadMsg:'ebintu.',noVoice:'Eddoboozi lyetaaga Chrome/Safari.',camErr:'Kkamera tesobose.',tagNote:'Akabonero — UI/eddoboozi',cat_food:'🍚 Emmere',cat_drinks:'🥤 Ebyokunywa',cat_scholastics:'📚 Eby’okusoma',cat_household:'🧹 Eby’awaka',cat_health:'🧴 Obulamu',cat_electronics:'🔌 Amasannyalaze',cat_clothing:'👕 Engoye',cat_other:'🛒 Ebirala'},
-  xog:{total:'OMUGATTE',budget:'EMPEREKEZA',voice:'Eddoboozi',scan:'Sikaani',receipt:'Lisiiti',family:'Ab’amaka',item:'Ekintu',qty:'Omuwendo',add:'+ Gatta',search:'Noonya...',market:'🛒 Akatale',exit:'Fuluma',empty:'🛒 Teku',saveToday:'💰 Okugerageranya',overBudget:'Osinz’e',setBudget:'Teeka',clearTitle:'Ggyako byonna?',clearMsg:'Kiggyawo byonna.',cancel:'Sazaamu',clearAll:'Ggyako byonna',listen:'🎤 Mpuliriza...',bestPrice:'Kirungi ✓',estLow:'Wansi',diff:'Enjawulo',skip:'Buuka',addItem:'Gatta',merge:'Gatta',replace:'Wanyisa',loadTitle:'Teeka olukalala?',loadMsg:'ebintu.',noVoice:'Eddoboozi lyetaaga.',camErr:'Kkamera tesobose.',tagNote:'Tag — UI/eddoboozi',cat_food:'🍚 Emmere',cat_drinks:'🥤 Ebyokunywa',cat_scholastics:'📚 Eby’okusoma',cat_household:'🧹 Eby’awaka',cat_health:'🧴 Obulamu',cat_electronics:'🔌 Amasannyalaze',cat_clothing:'👕 Engoye',cat_other:'🛒 Ebirala'},
-  teo:{total:'IPELEK',budget:'APOLOU',voice:'Eporoto',scan:'Scan',receipt:'Risit',family:'Ekale',item:'Iboro',qty:'Aitet',add:'+ Iyatak',search:'Aimoor...',market:'🛒 Ekaat',exit:'Anyoun',empty:'🛒 Mam',saveToday:'💰 Aitem Ekaat',overBudget:'Egelegela apolou',setBudget:'Kiteik apolou',clearTitle:'Konyou kere?',clearMsg:'Inyoun iboro kere.',cancel:'Kipal',clearAll:'Konyou kere',listen:'🎤 Eponi...',bestPrice:'Ejok ✓',estLow:'Kokwap',diff:'Aitejen',skip:'Kipal',addItem:'Iyatak',merge:'Irukwany',replace:'Ipil',loadTitle:'Kijaik ekisil?',loadMsg:'iboro.',noVoice:'Eporoto ekoto.',camErr:'Kamera emamei.',tagNote:'Tag — UI/eporoto',cat_food:'🍚 Inyamat',cat_drinks:'🥤 Aimatis',cat_scholastics:'📚 Atukut',cat_household:'🧹 Eka',cat_health:'🧴 Akamu',cat_electronics:'🔌 Amaran',cat_clothing:'👕 Inapito',cat_other:'🛒 Ice'},
-  ach:{total:'WEL',budget:'YUBU',voice:'Dwon',scan:'Scan',receipt:'Risit',family:'Jo me gang',item:'Jami',qty:'Wel',add:'+ Med',search:'Yeny...',market:'🛒 Cuk',exit:'Kat woko',empty:'🛒 Nonge',saveToday:'💰 Por pa Cuk',overBudget:'Okato yubu ki',setBudget:'Ket yubu',clearTitle:'Kwany woko?',clearMsg:'Meno kwanyo jami ducu.',cancel:'Juk',clearAll:'Kwany woko',listen:'🎤 Winyo...',bestPrice:'Ber rwom ✓',estLow:'Piny',diff:'Apokapoka',skip:'Kal',addItem:'Med jami',merge:'Rib',replace:'Lok',loadTitle:'Ket nyig jami?',loadMsg:'jami.',noVoice:'Dwon mito Chrome/Safari.',camErr:'Camera pe tye.',tagNote:'Tag — UI/dwon',cat_food:'🍚 Cam',cat_drinks:'🥤 Mat',cat_scholastics:'📚 Jami Kwana',cat_household:'🧹 Jami me Gang',cat_health:'🧴 Yotkom',cat_electronics:'🔌 Jami Mac',cat_clothing:'👕 Bongi',cat_other:'🛒 Mukene'},
-  lgg:{total:'DRI',budget:'MIPI',voice:'Ozi',scan:'Scan',receipt:'Risiti',family:'Jorua',item:'A’di',qty:'Nye',add:'+ Ru',search:'Oŋa...',market:'🛒 Sukuli',exit:'A’ba',empty:'🛒 Nyonyo',saveToday:'💰 Sukuli Pi',overBudget:'O’bi mipi',setBudget:'Ru mipi',clearTitle:'O’di drikwa?',clearMsg:'Ra a’di drikwa.',cancel:'A’ba',clearAll:'O’di drikwa',listen:'🎤 Mvule...',bestPrice:'Pi le ✓',estLow:'A’di',diff:'O’bi',skip:'A’ba',addItem:'Ru a’di',merge:'Ru',replace:'A’bi',loadTitle:'Ru karatasi?',loadMsg:'a’di.',noVoice:'Ozi ma Chrome/Safari.',camErr:'Kamera ku.',tagNote:'Tag — UI/ozi',cat_food:'🍚 Nyama',cat_drinks:'🥤 E’bi',cat_scholastics:'📚 Buku',cat_household:'🧹 O’bi',cat_health:'🧴 Mi',cat_electronics:'🔌 O’bi',cat_clothing:'👕 Gala',cat_other:'🛒 O’bi'},
-  nyn:{total:'OMUGATTE',budget:'ENTEEKATEEKA',voice:'Iraka',scan:'Sikaani',receipt:'Risiiti',family:'Eka',item:'Ekintu',qty:'Omuhendo',add:'+ Yongyeraho',search:'Sherura...',market:'🛒 Akatare',exit:'Huruka',empty:'🛒 Tihariho',saveToday:'💰 Okugyeragyeranisa',overBudget:'Kirengire',setBudget:'Teeka',clearTitle:'Igyaho byona?',clearMsg:'Nikiigyaho byona.',cancel:'Reka',clearAll:'Igyaho byona',listen:'🎤 Nimpuriira...',bestPrice:'Kiri omu rugero ✓',estLow:'Ahansi',diff:'Entaaniso',skip:'Ruka',addItem:'Yongyeraho',merge:'Gaita',replace:'Hindura',loadTitle:'Taho orukarra?',loadMsg:'ebintu.',noVoice:'Iraka ryetaaga.',camErr:'Kamera terikukora.',tagNote:'Tag — UI/iraka',cat_food:'🍚 Eby’okurya',cat_drinks:'🥤 Eby’okunywa',cat_scholastics:'📚 Eby’eshomero',cat_household:'🧹 Eby’eka',cat_health:'🧴 Obwomeezi',cat_electronics:'🔌 Eby’amashanyarazi',cat_clothing:'👕 Ebijwaro',cat_other:'🛒 Ebindi'}
+  en:{total:'TOTAL',budget:'BUDGET',voice:'Voice',scan:'Scan',receipt:'Receipt',family:'Family',backup:'Backup',item:'Item',qty:'Qty',count:'Count',unitPrice:'Unit Price',category:'Category',editTitle:'Edit Item',save:'Save',add:'+ Add',search:'Search...',market:'🛒 Market',exit:'Exit',empty:'🛒 Empty<br>Add items',saveToday:'💰 Est. Market Reference',overBudget:'Over budget by',setBudget:'Set a budget',clearTitle:'Clear all items?',clearMsg:'Removes every item from your list.',cancel:'Cancel',clearAll:'Clear all',listen:'🎤 Listening... Say "Rice 10kg 40000"',bestPrice:'Within est. range ✓',estLow:'Est. low',diff:'Est. diff',skip:'Skip',addItem:'Add item',merge:'Merge',replace:'Replace',loadTitle:'Load family list?',loadMsg:'items shared with you.',noVoice:'Voice needs Chrome/Safari on HTTPS.',camErr:'Camera unavailable (HTTPS required).',tagNote:'Dialect tag active — UI/voice use',deleted:'Deleted item',cleared:'List cleared',restored:'Restored',exported:'Backup downloaded',cat_food:'🍚 Food',cat_drinks:'🥤 Drinks',cat_scholastics:'📚 Scholastics',cat_household:'🧹 Household',cat_health:'🧴 Health',cat_electronics:'🔌 Electronics',cat_clothing:'👕 Clothing',cat_other:'🛒 Other'},
+  sw:{total:'JUMLA',budget:'BAJETI',voice:'Sauti',scan:'Skana',receipt:'Risiti',family:'Familia',backup:'Nakala',item:'Bidhaa',qty:'Idadi',count:'Kiasi',unitPrice:'Bei Moja',category:'Kundi',editTitle:'Hariri Bidhaa',save:'Hifadhi',add:'+ Ongeza',search:'Tafuta...',market:'🛒 Soko',exit:'Toka',empty:'🛒 Tupu<br>Ongeza bidhaa',saveToday:'💰 Makadirio ya Soko',overBudget:'Imezidi bajeti kwa',setBudget:'Weka bajeti',clearTitle:'Futa zote?',clearMsg:'Inaondoa bidhaa zote.',cancel:'Ghairi',clearAll:'Futa zote',listen:'🎤 Inasikiliza...',bestPrice:'Ndani ya makadirio ✓',estLow:'Chini kadri',diff:'Tofauti',skip:'Ruka',addItem:'Ongeza',merge:'Unganisha',replace:'Badilisha',loadTitle:'Pakia orodha?',loadMsg:'bidhaa zimeshirikiwa.',noVoice:'Sauti inahitaji Chrome/Safari.',camErr:'Kamera haipatikani.',tagNote:'Lebo ya lahaja — UI/sauti hutumia',deleted:'Imeondolewa',cleared:'Orodha imefutwa',restored:'Imerejeshwa',exported:'Nakala imepakuliwa',cat_food:'🍚 Chakula',cat_drinks:'🥤 Vinywaji',cat_scholastics:'📚 Vifaa vya Shule',cat_household:'🧹 Nyumbani',cat_health:'🧴 Afya',cat_electronics:'🔌 Elektroniki',cat_clothing:'👕 Mavazi',cat_other:'🛒 Zingine'},
+  lg:{total:'OMUGATTE',budget:'EMPEREKEZA',voice:'Eddoboozi',scan:'Sikaani',receipt:'Lisiiti',family:'Ab’amaka',backup:'Tereka',item:'Ekintu',qty:'Omuwendo',count:'Obungi',unitPrice:'Ebbeeyi',category:'Ekika',editTitle:'Kyusa Ekintu',save:'Tereka',add:'+ Gatta',search:'Noonya...',market:'🛒 Akatale',exit:'Fuluma',empty:'🛒 Teku<br>Gatta ebintu',saveToday:'💰 Okugerageranya Akatale',overBudget:'Osinz’e empeerekeza',setBudget:'Teeka empeerekeza',clearTitle:'Ggyako byonna?',clearMsg:'Kino kiggyawo ebintu byonna.',cancel:'Sazaamu',clearAll:'Ggyako byonna',listen:'🎤 Mpuliriza...',bestPrice:'Kiri mu kiwero ✓',estLow:'Wansi',diff:'Enjawulo',skip:'Buuka',addItem:'Gatta ekintu',merge:'Gatta wamu',replace:'Wanyisa',loadTitle:'Teeka olukalala?',loadMsg:'ebintu.',noVoice:'Eddoboozi lyetaaga Chrome/Safari.',camErr:'Kkamera tesobose.',tagNote:'Akabonero — UI/eddoboozi',deleted:'Kiggiddwawo',cleared:'Byonna biggiddwawo',restored:'Kizziddwawo',exported:'Backup ewandiikiddwa',cat_food:'🍚 Emmere',cat_drinks:'🥤 Ebyokunywa',cat_scholastics:'📚 Eby’okusoma',cat_household:'🧹 Eby’awaka',cat_health:'🧴 Obulamu',cat_electronics:'🔌 Amasannyalaze',cat_clothing:'👕 Engoye',cat_other:'🛒 Ebirala'},
+  xog:{total:'OMUGATTE',budget:'EMPEREKEZA',voice:'Eddoboozi',scan:'Sikaani',receipt:'Lisiiti',family:'Ab’amaka',backup:'Tereka',item:'Ekintu',qty:'Omuwendo',count:'Obungi',unitPrice:'Ebbeeyi',category:'Ekika',editTitle:'Kyusa Ekintu',save:'Tereka',add:'+ Gatta',search:'Noonya...',market:'🛒 Akatale',exit:'Fuluma',empty:'🛒 Teku',saveToday:'💰 Okugerageranya',overBudget:'Osinz’e',setBudget:'Teeka',clearTitle:'Ggyako byonna?',clearMsg:'Kiggyawo byonna.',cancel:'Sazaamu',clearAll:'Ggyako byonna',listen:'🎤 Mpuliriza...',bestPrice:'Kirungi ✓',estLow:'Wansi',diff:'Enjawulo',skip:'Buuka',addItem:'Gatta',merge:'Gatta',replace:'Wanyisa',loadTitle:'Teeka olukalala?',loadMsg:'ebintu.',noVoice:'Eddoboozi lyetaaga.',camErr:'Kkamera tesobose.',tagNote:'Tag — UI/eddoboozi',deleted:'Kiggiddwawo',cleared:'Byonna biggiddwawo',restored:'Kizziddwawo',exported:'Backup ewandiikiddwa',cat_food:'🍚 Emmere',cat_drinks:'🥤 Ebyokunywa',cat_scholastics:'📚 Eby’okusoma',cat_household:'🧹 Eby’awaka',cat_health:'🧴 Obulamu',cat_electronics:'🔌 Amasannyalaze',cat_clothing:'👕 Engoye',cat_other:'🛒 Ebirala'},
+  teo:{total:'IPELEK',budget:'APOLOU',voice:'Eporoto',scan:'Scan',receipt:'Risit',family:'Ekale',backup:'Backup',item:'Iboro',qty:'Aitet',count:'Eipug',unitPrice:'Etiai',category:'Atukot',editTitle:'Aijul Iboro',save:'Kibwa',add:'+ Iyatak',search:'Aimoor...',market:'🛒 Ekaat',exit:'Anyoun',empty:'🛒 Mam',saveToday:'💰 Aitem Ekaat',overBudget:'Egelegela apolou',setBudget:'Kiteik apolou',clearTitle:'Konyou kere?',clearMsg:'Inyoun iboro kere.',cancel:'Kipal',clearAll:'Konyou kere',listen:'🎤 Eponi...',bestPrice:'Ejok ✓',estLow:'Kokwap',diff:'Aitejen',skip:'Kipal',addItem:'Iyatak',merge:'Irukwany',replace:'Ipil',loadTitle:'Kijaik ekisil?',loadMsg:'iboro.',noVoice:'Eporoto ekoto.',camErr:'Kamera emamei.',tagNote:'Tag — UI/eporoto',deleted:'Enyounta',cleared:'Enyounta kere',restored:'Ebongor',exported:'Backup edownlodi',cat_food:'🍚 Inyamat',cat_drinks:'🥤 Aimatis',cat_scholastics:'📚 Atukut',cat_household:'🧹 Eka',cat_health:'🧴 Akamu',cat_electronics:'🔌 Amaran',cat_clothing:'👕 Inapito',cat_other:'🛒 Ice'},
+  ach:{total:'WEL',budget:'YUBU',voice:'Dwon',scan:'Scan',receipt:'Risit',family:'Jo me gang',backup:'Backup',item:'Jami',qty:'Wel',count:'Wel',unitPrice:'Wel Acel',category:'Kite',editTitle:'Loko Jami',save:'Gwok',add:'+ Med',search:'Yeny...',market:'🛒 Cuk',exit:'Kat woko',empty:'🛒 Nonge',saveToday:'💰 Por pa Cuk',overBudget:'Okato yubu ki',setBudget:'Ket yubu',clearTitle:'Kwany woko?',clearMsg:'Meno kwanyo jami ducu.',cancel:'Juk',clearAll:'Kwany woko',listen:'🎤 Winyo...',bestPrice:'Ber rwom ✓',estLow:'Piny',diff:'Apokapoka',skip:'Kal',addItem:'Med jami',merge:'Rib',replace:'Lok',loadTitle:'Ket nyig jami?',loadMsg:'jami.',noVoice:'Dwon mito Chrome/Safari.',camErr:'Camera pe tye.',tagNote:'Tag — UI/dwon',deleted:'Kikwanyo',cleared:'Kikwanyo ducu',restored:'Kidwoko',exported:'Backup ogwoke',cat_food:'🍚 Cam',cat_drinks:'🥤 Mat',cat_scholastics:'📚 Jami Kwana',cat_household:'🧹 Jami me Gang',cat_health:'🧴 Yotkom',cat_electronics:'🔌 Jami Mac',cat_clothing:'👕 Bongi',cat_other:'🛒 Mukene'},
+  lgg:{total:'DRI',budget:'MIPI',voice:'Ozi',scan:'Scan',receipt:'Risiti',family:'Jorua',backup:'Backup',item:'A’di',qty:'Nye',count:'Nye',unitPrice:'Pi',category:'A’di',editTitle:'A’bi A’di',save:'Ru',add:'+ Ru',search:'Oŋa...',market:'🛒 Sukuli',exit:'A’ba',empty:'🛒 Nyonyo',saveToday:'💰 Sukuli Pi',overBudget:'O’bi mipi',setBudget:'Ru mipi',clearTitle:'O’di drikwa?',clearMsg:'Ra a’di drikwa.',cancel:'A’ba',clearAll:'O’di drikwa',listen:'🎤 Mvule...',bestPrice:'Pi le ✓',estLow:'A’di',diff:'O’bi',skip:'A’ba',addItem:'Ru a’di',merge:'Ru',replace:'A’bi',loadTitle:'Ru karatasi?',loadMsg:'a’di.',noVoice:'Ozi ma Chrome/Safari.',camErr:'Kamera ku.',tagNote:'Tag — UI/ozi',deleted:'O’di',cleared:'O’di drikwa',restored:'Ru le',exported:'Backup le',cat_food:'🍚 Nyama',cat_drinks:'🥤 E’bi',cat_scholastics:'📚 Buku',cat_household:'🧹 O’bi',cat_health:'🧴 Mi',cat_electronics:'🔌 O’bi',cat_clothing:'👕 Gala',cat_other:'🛒 O’bi'},
+  nyn:{total:'OMUGATTE',budget:'ENTEEKATEEKA',voice:'Iraka',scan:'Sikaani',receipt:'Risiiti',family:'Eka',backup:'Backup',item:'Ekintu',qty:'Omuhendo',count:'Obwingi',unitPrice:'Ebei',category:'Omuringo',editTitle:'Hindura Ekintu',save:'Biika',add:'+ Yongyeraho',search:'Sherura...',market:'🛒 Akatare',exit:'Huruka',empty:'🛒 Tihariho',saveToday:'💰 Okugyeragyeranisa',overBudget:'Kirengire',setBudget:'Teeka',clearTitle:'Igyaho byona?',clearMsg:'Nikiigyaho byona.',cancel:'Reka',clearAll:'Igyaho byona',listen:'🎤 Nimpuriira...',bestPrice:'Kiri omu rugero ✓',estLow:'Ahansi',diff:'Entaaniso',skip:'Ruka',addItem:'Yongyeraho',merge:'Gaita',replace:'Hindura',loadTitle:'Taho orukarra?',loadMsg:'ebintu.',noVoice:'Iraka ryetaaga.',camErr:'Kamera terikukora.',tagNote:'Tag — UI/iraka',deleted:'Kyaigwaho',cleared:'Byona byaigwaho',restored:'Kyagarurwa',exported:'Backup yabiikwa',cat_food:'🍚 Eby’okurya',cat_drinks:'🥤 Eby’okunywa',cat_scholastics:'📚 Eby’eshomero',cat_household:'🧹 Eby’eka',cat_health:'🧴 Obwomeezi',cat_electronics:'🔌 Eby’amashanyarazi',cat_clothing:'👕 Ebijwaro',cat_other:'🛒 Ebindi'}
 };
 
 const CURR_RATE = {UGX:1, KES:0.035, TZS:0.73, RWF:0.36, USD:0.00027, EUR:0.00025, GBP:0.00021};
@@ -198,18 +261,35 @@ const KEYWORDS = {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clampNum=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
-const clean=i=>({name:String((i&&i.name)||'').slice(0,60),qty:String((i&&i.qty)||'1').slice(0,20),price:clampNum(i&&i.price),cat:String((i&&i.cat)||'Other').slice(0,30),bought:!!(i&&i.bought)});
+const clampInt=v=>Math.max(1,Math.round(clampNum(v)||1));
+
+const clean=i=>{
+  const qtyCount=clampInt(i&&i.qtyCount);
+  const hasUnitPrice=i&&i.unitPrice!==undefined&&i.unitPrice!==null;
+  const unitPrice=hasUnitPrice?clampNum(i.unitPrice):clampNum(i&&i.price)/qtyCount;
+  const price=clampNum(unitPrice*qtyCount);
+  return {
+    name:String((i&&i.name)||'').slice(0,60),
+    qty:String((i&&i.qty)||'1').slice(0,20),
+    qtyCount,
+    unitPrice,
+    price,
+    cat:String((i&&i.cat)||'Other').slice(0,30),
+    bought:!!(i&&i.bought)
+  };
+};
 
 let region=localStorage.getItem('smug_region')||'all';
 let lang=localStorage.getItem('smug_lang')||'en';
 let curr=localStorage.getItem('smug_curr')||'UGX';
 if(!CURR_RATE[curr]) curr='UGX';
 let market=false, scanner=null, scanActive=false, scanHandled=false;
+let editingIdx=-1, undoSnapshot=null, toastTimer=null;
 
 const DEFAULTS=[
-  {name:"Rice",qty:"10kg",price:40000,cat:"Food",bought:false},
-  {name:"Mineral Water",qty:"10L",price:6000,cat:"Drinks",bought:false},
-  {name:"Exercise Books",qty:"12pcs",price:21000,cat:"Scholastics",bought:false}
+  {name:"Rice",qty:"10kg",qtyCount:1,unitPrice:40000,cat:"Food",bought:false},
+  {name:"Mineral Water",qty:"10L",qtyCount:1,unitPrice:6000,cat:"Drinks",bought:false},
+  {name:"Exercise Books",qty:"12pcs",qtyCount:1,unitPrice:21000,cat:"Scholastics",bought:false}
 ];
 let items=DEFAULTS.map(clean);
 try{const raw=localStorage.getItem('smug_v6'); if(raw!==null){const p=JSON.parse(raw); if(Array.isArray(p)) items=p.map(clean);}}catch(e){}
@@ -222,7 +302,22 @@ $('budget').value=budget; $('regionSelect').value=region; $('currSelect').value=
 const getLangMeta=()=>UG_LANGS.find(l=>l.code===lang)||UG_LANGS[0];
 const getUiKey=()=>{const m=getLangMeta(); return m.tier==='tag'?(m.base||'en'):(UI_STRINGS[m.code]?m.code:'en');};
 const t=k=>{const u=getUiKey(); return (UI_STRINGS[u]&&UI_STRINGS[u][k])||UI_STRINGS.en[k]||k;};
-const fmt=n=>`${curr} ${clampNum(n).toLocaleString(undefined,{maximumFractionDigits:curr==='UGX'||curr==='TZS'?0:2})}`;
+
+// Intl currency formatting with clean fallback
+const fmt=n=>{
+  const val=clampNum(n);
+  const noDecimals=(curr==='UGX'||curr==='TZS'||curr==='RWF');
+  try{
+    return new Intl.NumberFormat('en-UG',{
+      style:'currency',
+      currency:curr,
+      minimumFractionDigits:noDecimals?0:2,
+      maximumFractionDigits:noDecimals?0:2
+    }).format(val);
+  }catch(e){
+    return `${curr} ${val.toLocaleString(undefined,{maximumFractionDigits:noDecimals?0:2})}`;
+  }
+};
 
 function populateLangs(){
   const sel=$('langSelect');
@@ -235,9 +330,9 @@ function populateLangs(){
 function convertAllPrices(oldCurr,newCurr){
   if(oldCurr===newCurr) return;
   const factor=(CURR_RATE[newCurr]||1)/(CURR_RATE[oldCurr]||1);
-  items=items.map(it=>({...it,price:clampNum(it.price*factor)}));
+  items=items.map(it=>clean({...it,unitPrice:clampNum(it.unitPrice*factor)}));
   budget=clampNum(budget*factor);
-  $('budget').value=curr==='UGX'||curr==='TZS'?Math.round(budget):Number(budget.toFixed(2));
+  $('budget').value=(curr==='UGX'||curr==='TZS'||curr==='RWF')?Math.round(budget):Number(budget.toFixed(2));
   try{localStorage.setItem('smug_budget',String($('budget').value));}catch(e){}
   save();
 }
@@ -246,8 +341,8 @@ function applyLang(){
   const m=getLangMeta(), baseKey=getUiKey();
   $('lblTotal').innerText=t('total'); $('lblBudget').innerText=t('budget');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerText=t(el.dataset.i18n);});
-  document.querySelectorAll('#cat option').forEach(opt=>{opt.textContent=t('cat_'+opt.dataset.cat);});
-  $('name').placeholder=t('item'); $('qty').placeholder=t('qty'); $('price').placeholder=curr;
+  document.querySelectorAll('#cat option, #editCat option').forEach(opt=>{opt.textContent=t('cat_'+opt.dataset.cat);});
+  $('name').placeholder=t('item'); $('qty').placeholder=t('qty'); $('price').placeholder=t('unitPrice')+' ('+curr+')';
   $('add').innerText=t('add'); $('search').placeholder=t('search');
   $('marketBtn').innerText=market?t('exit'):t('market');
   $('dialectNote').innerText=m.tier==='tag'?`${t('tagNote')} ${baseKey.toUpperCase()}.`:`Region: ${region.toUpperCase()} • Kiswahili & 5-region UG packs enabled.`;
@@ -255,6 +350,23 @@ function applyLang(){
 
 let sayTimer;
 function say(msg,ms){$('voiceStatus').innerText=msg; clearTimeout(sayTimer); if(ms) sayTimer=setTimeout(()=>{$('voiceStatus').innerText='';},ms);}
+
+function showUndoToast(msg,snapshot){
+  undoSnapshot=snapshot;
+  $('toastMsg').innerText=msg;
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{$('toast').classList.add('hidden'); undoSnapshot=null;},5000);
+}
+$('toastUndo').onclick=()=>{
+  if(undoSnapshot){
+    items=undoSnapshot.map(clean);
+    undoSnapshot=null;
+    save(); render();
+    $('toast').classList.add('hidden');
+    say(t('restored'),2000);
+  }
+};
 
 function dlg({title,msg='',input=null,buttons}){
   return new Promise(resolve=>{
@@ -265,7 +377,7 @@ function dlg({title,msg='',input=null,buttons}){
     const box=$('dlgBtns'); box.innerHTML='';
     const done=(id)=>{$('dlg').classList.add('hidden'); resolve({id,value:inp.value});};
     buttons.forEach(b=>{const el=document.createElement('button'); el.textContent=b.label;
-      el.className='flex-1 py-3 rounded-xl font-bold text-sm '+(b.cls||'bg-gray-100'); el.onclick=()=>done(b.id); box.appendChild(el);});
+      el.className='flex-1 py-3 rounded-xl font-bold text-sm '+(b.cls||'bg-slate-100 hairline'); el.onclick=()=>done(b.id); box.appendChild(el);});
     inp.onkeydown=e=>{if(e.key==='Enter') done(buttons[buttons.length-1].id);};
     $('dlg').classList.remove('hidden'); if(input) inp.focus();
   });
@@ -279,15 +391,15 @@ function showCompare(){
     const lower=it.name.toLowerCase();
     const k=Object.keys(KEYWORDS).find(key=>KEYWORDS[key].some(w=>lower.includes(w)));
     if(!k||!MARKET_UGX[k]) return;
-    const m=MARKET_UGX[k], n=qtyNum(it.qty)||m.size, scale=(n/m.size)*rate;
+    const m=MARKET_UGX[k], n=qtyNum(it.qty)||m.size, scale=(n/m.size)*rate*it.qtyCount;
     const low=m.low*scale, diff=it.price-low;
-    html+=`<div class="flex justify-between gap-2 bg-white rounded-lg px-3 py-2"><b>${esc(it.name)} <span class="font-normal text-gray-500">${esc(+n.toFixed(2))}${esc(m.unit)}</span></b><span class="${diff>0?'text-amber-700':'text-emerald-600'}">${diff>0?`${t('estLow')} ${fmt(low)} (${t('diff')} ${fmt(diff)})`:t('bestPrice')}</span></div>`;
+    html+=`<div class="flex justify-between gap-2 bg-white hairline rounded-lg px-3 py-2"><b>${esc(it.name)} <span class="font-normal text-gray-500">${esc(+n.toFixed(2))}${esc(m.unit)} ×${it.qtyCount}</span></b><span class="${diff>0?'text-amber-700':'text-emerald-600'}">${diff>0?`${t('estLow')} ${fmt(low)} (${t('diff')} ${fmt(diff)})`:t('bestPrice')}</span></div>`;
   });
   if(html){res.innerHTML=html; box.classList.remove('hidden');} else box.classList.add('hidden');
 }
 
 const render=()=>{
-  const total=items.reduce((s,i)=>s+i.price,0);
+  const total=items.reduce((s,i)=>s+clampNum(i.unitPrice*i.qtyCount),0);
   $('total').innerText=fmt(total);
   budget=clampNum($('budget').value);
   const pct=budget>0?Math.min(100,Math.round(total/budget*100)):(total>0?100:0);
@@ -299,33 +411,87 @@ const render=()=>{
   const filtered=items.map((it,idx)=>({it,idx})).filter(x=>x.it.name.toLowerCase().includes(s)||x.it.cat.toLowerCase().includes(s));
   $('list').innerHTML=filtered.map(({it,idx})=>{
     const catLabel=t('cat_'+it.cat.toLowerCase().replace(/[^a-z]/g,''))||it.cat;
+    const lineTotal=clampNum(it.unitPrice*it.qtyCount);
     return `
-    <div class="bg-white rounded-2xl p-3 shadow-sm flex justify-between items-center ${it.bought?'opacity-60':''} ${market?'border-l-4 border-violet-500':''}">
-      <div class="flex gap-3 items-center min-w-0">
-        ${market?`<input type="checkbox" ${it.bought?'checked':''} onchange="toggle(${idx})" class="w-6 h-6">`:''}
+    <div class="bg-white hairline rounded-2xl p-3 shadow-sm flex flex-wrap justify-between items-center gap-2 ${it.bought?'opacity-60':''} ${market?'border-l-4 border-l-violet-500':''}">
+      <div class="flex gap-2.5 items-center min-w-0 flex-1">
+        ${market?`<input type="checkbox" ${it.bought?'checked':''} onchange="toggle(${idx})" class="w-5 h-5 accent-violet-600 shrink-0">`:''}
         <div class="min-w-0">
           <p class="font-bold text-sm truncate ${it.bought?'line-through':''}">${esc(it.name)}</p>
-          <p class="text-xs text-gray-500">${esc(it.qty)} • ${fmt(it.price)} • ${esc(catLabel)}</p>
+          <p class="text-[11px] text-slate-500">${esc(it.qty)} • ${fmt(it.unitPrice)} × ${it.qtyCount} = <span class="font-bold text-slate-800">${fmt(lineTotal)}</span> • ${esc(catLabel)}</p>
         </div>
       </div>
-      <div class="flex gap-1">
-        <button onclick="toggle(${idx})" class="w-8 h-8 bg-gray-50 rounded-full text-xs">${it.bought?'↩️':'✓'}</button>
-        <button onclick="del(${idx})" class="w-8 h-8 bg-red-50 text-red-500 rounded-full">🗑️</button>
+      <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center bg-slate-50 hairline rounded-full overflow-hidden mr-1">
+          <button onclick="stepQty(${idx},-1)" class="w-7 h-7 text-xs font-extrabold hover:bg-slate-200 transition" aria-label="Decrease">−</button>
+          <span class="px-1.5 text-xs font-bold min-w-[1.5rem] text-center">${it.qtyCount}</span>
+          <button onclick="stepQty(${idx},1)" class="w-7 h-7 text-xs font-extrabold hover:bg-slate-200 transition" aria-label="Increase">+</button>
+        </div>
+        <button onclick="openEdit(${idx})" class="w-7 h-7 bg-violet-50 text-violet-700 hairline rounded-full text-xs" title="Edit">✎</button>
+        <button onclick="toggle(${idx})" class="w-7 h-7 bg-slate-50 hairline rounded-full text-xs">${it.bought?'↩️':'✓'}</button>
+        <button onclick="del(${idx})" class="w-7 h-7 bg-red-50 text-red-500 hairline rounded-full text-xs">🗑️</button>
       </div>
     </div>`;
-  }).join('')||`<p class="text-center py-16 opacity-30">${t('empty')}</p>`;
+  }).join('')||`<p class="text-center py-16 opacity-40 text-sm">${t('empty')}</p>`;
   showCompare();
 };
 
 window.toggle=i=>{items[i].bought=!items[i].bought; save(); render();};
-window.del=i=>{items.splice(i,1); save(); render();};
-function addItem(o){items.push(clean({name:o.name,qty:o.qty||'1',price:o.price,cat:o.cat||$('cat').value,bought:false})); save(); render();}
+window.stepQty=(i,delta)=>{
+  const next=clampInt(items[i].qtyCount+delta);
+  items[i].qtyCount=next;
+  items[i].price=clampNum(items[i].unitPrice*next);
+  save(); render();
+};
+window.del=i=>{
+  const snap=items.map(x=>({...x}));
+  const removed=items[i]?.name||'';
+  items.splice(i,1); save(); render();
+  showUndoToast(`${t('deleted')}: ${removed}`,snap);
+};
+window.openEdit=i=>{
+  editingIdx=i;
+  const it=items[i]; if(!it) return;
+  $('editName').value=it.name;
+  $('editQty').value=it.qty;
+  $('editQtyCount').value=it.qtyCount;
+  $('editUnitPrice').value=it.unitPrice;
+  $('editCat').value=it.cat;
+  $('editModal').classList.remove('hidden');
+};
+const closeEdit=()=>{$('editModal').classList.add('hidden'); editingIdx=-1;};
+$('editClose').onclick=closeEdit;
+$('editCancel').onclick=closeEdit;
+$('editSave').onclick=()=>{
+  if(editingIdx<0||!items[editingIdx]) return closeEdit();
+  items[editingIdx]=clean({
+    ...items[editingIdx],
+    name:$('editName').value.trim()||items[editingIdx].name,
+    qty:$('editQty').value.trim()||'1',
+    qtyCount:clampInt($('editQtyCount').value),
+    unitPrice:clampNum($('editUnitPrice').value),
+    cat:$('editCat').value
+  });
+  save(); render(); closeEdit();
+};
+
+function addItem(o){
+  items.push(clean({
+    name:o.name,
+    qty:o.qty||'1',
+    qtyCount:clampInt(o.qtyCount||1),
+    unitPrice:clampNum(o.unitPrice!==undefined?o.unitPrice:o.price),
+    cat:o.cat||$('cat').value,
+    bought:false
+  }));
+  save(); render();
+}
 
 $('add').onclick=()=>{
-  const n=$('name').value.trim(), p=$('price').value;
+  const n=$('name').value.trim(), p=$('price').value, cnt=clampInt($('qtyCount').value);
   if(!n||p==='') return say(`${t('item')} & ${curr}`,3000);
-  addItem({name:n,qty:$('qty').value.trim(),price:clampNum(p),cat:$('cat').value});
-  $('name').value=''; $('qty').value=''; $('price').value='';
+  addItem({name:n,qty:$('qty').value.trim()||'1',qtyCount:cnt,unitPrice:clampNum(p),cat:$('cat').value});
+  $('name').value=''; $('qty').value=''; $('qtyCount').value='1'; $('price').value='';
 };
 $('search').oninput=render;
 $('budget').oninput=()=>{try{localStorage.setItem('smug_budget',String(clampNum($('budget').value)));}catch(e){} render();};
@@ -334,8 +500,31 @@ $('langSelect').onchange=e=>{lang=e.target.value; localStorage.setItem('smug_lan
 $('currSelect').onchange=e=>{const prev=curr; curr=e.target.value; localStorage.setItem('smug_curr',curr); convertAllPrices(prev,curr); applyLang(); render();};
 $('marketBtn').onclick=()=>{market=!market; applyLang(); render();};
 $('clearBtn').onclick=async()=>{
-  const r=await dlg({title:t('clearTitle'),msg:t('clearMsg'),buttons:[{id:'no',label:t('cancel')},{id:'yes',label:t('clearAll'),cls:'bg-black text-white'}]});
-  if(r.id==='yes'){items=[]; save(); render();}
+  if(!items.length) return;
+  const r=await dlg({title:t('clearTitle'),msg:t('clearMsg'),buttons:[{id:'no',label:t('cancel')},{id:'yes',label:t('clearAll'),cls:'bg-slate-900 text-white'}]});
+  if(r.id==='yes'){
+    const snap=items.map(x=>({...x}));
+    items=[]; save(); render();
+    showUndoToast(t('cleared'),snap);
+  }
+};
+
+// JSON Backup Export
+$('exportBtn').onclick=()=>{
+  const payload={
+    app:'ShopMateUG',
+    exportedAt:new Date().toISOString(),
+    region,lang,currency:curr,budget,
+    items
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`ShopMateUG_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  say(t('exported'),2500);
 };
 
 function parseVoice(txt){
@@ -354,7 +543,7 @@ function runVoice(speechLang){
   say(t('listen'));
   rec.onresult=e=>{
     const txt=e.results[0][0].transcript, p=parseVoice(txt);
-    $('name').value=p.name; $('qty').value=p.qty; $('price').value=p.price||'';
+    $('name').value=p.name; $('qty').value=p.qty; $('qtyCount').value='1'; $('price').value=p.price||'';
     if(p.name&&p.price){say(txt,4000); $('add').click();}
     else say(`"${txt}"`,5000);
   };
@@ -377,9 +566,9 @@ $('scanBtn').onclick=async()=>{
       const nameDlg=await dlg({title:t('item'),msg:decoded.slice(-12),input:{type:'text',value:'Item '+decoded.slice(-4)},
         buttons:[{id:'no',label:t('skip')},{id:'ok',label:t('addItem'),cls:'bg-violet-600 text-white'}]});
       if(nameDlg.id!=='ok') return;
-      const priceDlg=await dlg({title:`${curr} • ${nameDlg.value}`,msg:t('budget'),input:{type:'number',value:'5000'},
+      const priceDlg=await dlg({title:`${curr} • ${nameDlg.value}`,msg:t('unitPrice'),input:{type:'number',value:'5000'},
         buttons:[{id:'no',label:t('skip')},{id:'ok',label:t('addItem'),cls:'bg-violet-600 text-white'}]});
-      if(priceDlg.id==='ok') addItem({name:nameDlg.value||'Item '+decoded.slice(-4),qty:'1',price:clampNum(priceDlg.value),cat:'Other'});
+      if(priceDlg.id==='ok') addItem({name:nameDlg.value||'Item '+decoded.slice(-4),qty:'1',qtyCount:1,unitPrice:clampNum(priceDlg.value),cat:'Other'});
     },()=>{});
     scanActive=true;
   }catch(e){r.classList.add('hidden'); scanActive=false; say(t('camErr'),5000);}
@@ -391,8 +580,8 @@ $('receiptBtn').onclick=()=>{
   if(nonLatin){
     const w=window.open('','_blank','width=420,height=640');
     if(w){
-      const total=items.reduce((s,i)=>s+i.price,0);
-      w.document.write(`<html><body style="font-family:system-ui,sans-serif;padding:24px"><h2>ShopMateUG</h2><p>${esc(m.label)} • ${new Date().toLocaleDateString('en-UG')}</p><hr>${items.map(i=>`<div>${esc(i.name)} (${esc(i.qty)}) — <b>${fmt(i.price)}</b></div>`).join('')}<hr><h3>${esc(t('total'))}: ${fmt(total)}</h3><script>window.print();<\/script></body></html>`);
+      const total=items.reduce((s,i)=>s+clampNum(i.unitPrice*i.qtyCount),0);
+      w.document.write(`<html><body style="font-family:system-ui,sans-serif;padding:24px"><h2>ShopMateUG</h2><p>${esc(m.label)} • ${new Date().toLocaleDateString('en-UG')}</p><hr>${items.map(i=>`<div>${esc(i.name)} (${esc(i.qty)} × ${i.qtyCount}) — <b>${fmt(i.unitPrice*i.qtyCount)}</b></div>`).join('')}<hr><h3>${esc(t('total'))}: ${fmt(total)}</h3><script>window.print();<\/script></body></html>`);
       w.document.close(); return;
     }
   }
@@ -403,7 +592,12 @@ $('receiptBtn').onclick=()=>{
   ctx.fillStyle='white'; ctx.font='bold 28px Arial'; ctx.fillText('ShopMateUG',20,55);
   ctx.font='12px Arial'; ctx.fillText(`${m.label} • ${new Date().toLocaleDateString('en-UG')}`,20,80);
   ctx.fillStyle='#111'; let y=130, total=0;
-  items.forEach(it=>{ctx.font='14px Arial'; ctx.fillText(`${it.name} - ${it.qty} - ${fmt(it.price)}`,20,y); y+=24; total+=it.price;});
+  items.forEach(it=>{
+    const lt=clampNum(it.unitPrice*it.qtyCount);
+    ctx.font='14px Arial';
+    ctx.fillText(`${it.name} (${it.qty} × ${it.qtyCount}) - ${fmt(lt)}`,20,y);
+    y+=24; total+=lt;
+  });
   ctx.fillStyle='#7c3aed'; ctx.fillRect(0,y+10,600,2);
   ctx.fillStyle='#111'; ctx.font='bold 20px Arial'; ctx.fillText(`${t('total')}: ${fmt(total)}`,20,y+40);
   const a=document.createElement('a'); a.href=canvas.toDataURL('image/jpeg',0.9); a.download='ShopMateUG_Receipt.jpg'; a.click();
@@ -413,8 +607,8 @@ function toB64(str){const bytes=new TextEncoder().encode(str); let bin=''; bytes
 function fromB64(b64){const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes);}
 
 $('whatsBtn').onclick=()=>{
-  const total=items.reduce((s,i)=>s+i.price,0);
-  const msg=`*ShopMateUG*\n${items.map(i=>`• ${i.name} - ${i.qty} - ${fmt(i.price)}`).join('\n')}\n*${t('total')}: ${fmt(total)}*`;
+  const total=items.reduce((s,i)=>s+clampNum(i.unitPrice*i.qtyCount),0);
+  const msg=`*ShopMateUG*\n${items.map(i=>`• ${i.name} (${i.qty} × ${i.qtyCount}) - ${fmt(i.unitPrice*i.qtyCount)}`).join('\n')}\n*${t('total')}: ${fmt(total)}*`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 };
 $('familyBtn').onclick=()=>{
@@ -429,11 +623,18 @@ $('familyBtn').onclick=()=>{
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   if(!shared||!shared.length) return;
   const r=await dlg({title:t('loadTitle'),msg:`${shared.length} ${t('loadMsg')}`,
-    buttons:[{id:'no',label:t('cancel')},{id:'merge',label:t('merge'),cls:'bg-violet-100 text-violet-700'},{id:'replace',label:t('replace'),cls:'bg-black text-white'}]});
+    buttons:[{id:'no',label:t('cancel')},{id:'merge',label:t('merge'),cls:'bg-violet-100 text-violet-700 hairline'},{id:'replace',label:t('replace'),cls:'bg-slate-900 text-white'}]});
   if(r.id==='merge') items=items.concat(shared.filter(s=>!items.some(i=>i.name.toLowerCase()===s.name.toLowerCase()&&i.qty===s.qty)));
   if(r.id==='replace') items=shared;
   if(r.id!=='no'){save(); render();}
 })();
+
+// Lightweight Service Worker registration for PWA offline shell
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
 
 populateLangs(); applyLang(); render();
 </script>
